@@ -1,0 +1,80 @@
+/* Import Tailwind CSS base styles, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 
+    Theme Color Variables (HSL format: Hue Saturation% Lightness%)
+    
+    TO CUSTOMIZE COLORS:
+    1. Change these HSL values
+    2. HSL format makes it easy to create color variations
+    3. Example: 172 49% 20% = Teal color at 49% saturation, 20% brightness
+    
+    COLOR PICKER TIP: Use a tool like https://hslpicker.com/
+  */
+  :root {
+    /* Main colors - Used for page background and text */
+    --background: 130 60% 2%;        /* Dark green-tinted background */
+    --foreground: 198 24% 80%;       /* Light gray text */
+    
+    /* Card colors - Used for card components */
+    --card: 130 60% 2%;
+    --card-foreground: 198 24% 80%;
+    
+    /* Popover colors - Used for dropdowns/menus */
+    --popover: 130 60% 2%;
+    --popover-foreground: 198 24% 80%;
+    
+    /* Primary colors - Used for main buttons and links */
+    --primary: 172 49% 20%;          /* Teal/cyan color */
+    --primary-foreground: 198 24% 80%;
+    
+    /* Secondary colors - Used for secondary actions */
+    --secondary: 188 59% 18%;
+    --secondary-foreground: 198 24% 80%;
+    
+    /* Muted colors - Used for subtle text and backgrounds */
+    --muted: 188 59% 18%;
+    --muted-foreground: 198 24% 80%;
+    
+    /* Accent colors - Used for highlights and active states */
+    --accent: 186 65% 25%;           /* Bright teal accent */
+    --accent-foreground: 198 24% 80%;
+    
+    /* Destructive colors - Used for delete/error actions */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 198 24% 80%;
+    
+    /* Utility colors */
+    --border: 188 59% 18%;           /* Border color */
+    --input: 188 59% 18%;            /* Input field background */
+    --ring: 172 49% 20%;             /* Focus ring color */
+    
+    /* Border radius - Controls roundness of corners */
+    --radius: 0.5rem;                /* 8px rounded corners */
+  }
+
+  /* Apply default border color to all elements */
+  * {
+    @apply border-border;
+  }
+
+  /* Base body styles */
+  body {
+    @apply bg-background text-foreground font-[Arial,Helvetica,sans-serif];
+  }
+}
+
+/* 
+  Container Component
+  Centers content and adds responsive padding
+  Max width: 1280px (max-w-7xl)
+*/
+@layer components {
+  .container {
+    @apply px-4 md:px-6 lg:px-8 mx-auto max-w-7xl;
+  }
+}
+
