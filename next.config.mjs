@@ -6,16 +6,17 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  images: {
-    unoptimized: false,
-    domains: ['localhost'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
-  },
+// next.config.mjs
+images: {
+  unoptimized: true,  // Change this
+  domains: ['localhost'],
+  remotePatterns: [
+    {
+      protocol: 'https',
+      hostname: '**',
+    },
+  ],
+},
   output: 'standalone',
   experimental: {
     optimizePackageImports: ['lucide-react'],

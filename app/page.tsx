@@ -185,7 +185,7 @@ export default function Home() {
                 Tab 3 Title
               </TabsTrigger>
             </TabsList>
-            
+          
             {/* TAB CONTENT PANELS - The content for each tab */}
             <TabsContent value="tab1" className="-mt-[2px]">
               <div className="border-2 border-accent rounded-b-lg rounded-t-none">

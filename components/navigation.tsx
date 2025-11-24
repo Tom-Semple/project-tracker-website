@@ -31,7 +31,7 @@ export function Navigation() {
   */
   const links = [
     { href: '/', label: 'Home' },
-    { href: '/resources', label: 'Resources' }
+    { href: '/projects', label: 'Projects' }
   ]
 
   return (
@@ -81,7 +81,7 @@ export function Navigation() {
           - Remove this section if you don't need a CTA button
         */}
         <Button asChild variant="outline">
-          <Link href="/resources">Browse Resources</Link>
+          <Link href="/projects">Browse Projects</Link>
         </Button>
       </div>
     </header>

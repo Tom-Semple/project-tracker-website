@@ -1,9 +1,9 @@
 /*
   TYPE FILTER COMPONENT
   
-  Button group to filter resources by type:
+  Button group to filter projects by type:
   - All (no filter)
-  - AI (AI-related resources)
+  - AI (AI-related projects)
   - YouTube (video content)
   - Tools (software/tools)
   
@@ -12,12 +12,12 @@
 
 import { Button } from "@/components/ui/button"
 
-// Available resource types
-export type ResourceType = 'all' | 'youtube' | 'ai' | 'tool'
+// Available project types
+export type ProjectType = 'all' | 'Dirty' | 'Digital' | 'tool'
 
 interface TypeFilterProps {
-  value: ResourceType
-  onChange: (type: ResourceType) => void
+  value: ProjectType
+  onChange: (type: ProjectType) => void
 }
 
 export function TypeFilter({ value, onChange }: TypeFilterProps) {
@@ -79,6 +79,6 @@ export function TypeFilter({ value, onChange }: TypeFilterProps) {
        Articles
      </Button>
   
-  3. Make sure your Resource type in types/resources.ts includes the new type
+  3. Make sure your Resource type in types/projects.ts includes the new type
 */
 

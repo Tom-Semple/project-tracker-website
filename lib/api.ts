@@ -12,9 +12,11 @@
   - GET /api/resources/:id - Returns single resource by ID
 */
 
+import { Project } from '@/types/projects';
+
 // Base API URL from environment variable
 // Falls back to localhost if not set
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8787';
 
 // Default fetch configuration
 const fetchConfig: RequestInit = {
@@ -30,38 +32,8 @@ const fetchConfig: RequestInit = {
    TYPE DEFINITIONS
    ============================================ */
 
-// Single content item within a resource tab
-export interface ResourceContentItem {
-  type: 'text' | 'file' | 'video' | 'image';
-  content: string;
-  title?: string;
-  description?: string;
-  url?: string;
-  width?: number;
-  height?: number;
-  thumbnail?: string;
-}
-
-// A tab within a resource (resources can have multiple tabs)
-export interface ResourceTab {
-  id: string;
-  title: string;
-  description?: string;
-  content: ResourceContentItem[];
-}
-
-// Main resource object
-export interface Resource {
-  id: string;
-  type: 'youtube' | 'ai' | 'tool';  // Type for filtering
-  title: string;
-  description: string;
-  imageUrl: string;
-  dateAdded: string;               // ISO date string
-  category?: string;
-  tags?: string[];                 // For search functionality
-  tabs: ResourceTab[];
-}
+// Project type is imported from @/types/projects
+export type { Project };
 
 /* ============================================
    API FUNCTIONS
@@ -73,9 +45,9 @@ export interface Resource {
   GET /api/resources
   Returns array of all resources
 */
-export async function fetchResources(): Promise<Resource[]> {
+export async function fetchProjects(): Promise<Project[]> {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/resources`, fetchConfig);
+    const response = await fetch(`${API_BASE_URL}/api/projects`, fetchConfig);
     
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
@@ -84,27 +56,27 @@ export async function fetchResources(): Promise<Resource[]> {
     
     return response.json();
   } catch (error) {
-    console.error('Error fetching resources:', error);
+    console.error('Error fetching projects:', error);
     throw error;
   }
 }
 
 /*
-  FETCH SINGLE RESOURCE BY ID
+  FETCH SINGLE PROJECT BY ID
   
-  GET /api/resources/:id
-  Returns a single resource object
+  GET /api/projects/:id
+  Returns a single project object
 */
-export async function fetchResourceById(id: string): Promise<Resource> {
+export async function fetchProjectById(id: string): Promise<Project> {
   try {
-    console.log(`Fetching resource from ${API_BASE_URL}/api/resources/${id}`);
-    const response = await fetch(`${API_BASE_URL}/api/resources/${id}`);
+    console.log(`Fetching project from ${API_BASE_URL}/api/projects/${id}`);
+    const response = await fetch(`${API_BASE_URL}/api/projects/${id}`);
     
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       
       if (response.status === 404) {
-        throw new Error('Resource not found');
+        throw new Error('Project not found');
       }
       
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
@@ -118,7 +90,7 @@ export async function fetchResourceById(id: string): Promise<Resource> {
     
     return data;
   } catch (error) {
-    console.error('Error fetching resource by ID:', error);
+    console.error('Error fetching project by ID:', error);
     throw error;
   }
 }
@@ -126,11 +98,11 @@ export async function fetchResourceById(id: string): Promise<Resource> {
 /*
   TO ADD MORE API FUNCTIONS:
   
-  Example - Create a new resource:
+  Example - Create a new project:
   
-  export async function createResource(resource: Omit<Resource, 'id'>): Promise<Resource> {
+  export async function createProject(project: Omit<Project, 'id'>): Promise<Project> {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/resources`, {
+      const response = await fetch(`${API_BASE_URL}/api/projects`, {
         ...fetchConfig,
         method: 'POST',
         body: JSON.stringify(resource)
@@ -142,7 +114,7 @@ export async function fetchResourceById(id: string): Promise<Resource> {
       
       return response.json();
     } catch (error) {
-      console.error('Error creating resource:', error);
+      console.error('Error creating project:', error);
       throw error;
     }
   }
