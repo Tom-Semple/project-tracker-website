@@ -125,3 +125,4 @@ This template uses Tailwind CSS with custom theme variables. Common patterns:
 
 Need help? Check the inline comments in each file!
 
+# project-tracker-website
