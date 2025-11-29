@@ -9,7 +9,7 @@ export type Project = {
   thumbnail_url: string
   dateAdded: string                 // ISO date format
   category?: string
-  tags?: string[]                   // For search functionality
+  tags: Array<string>                   // For search functionality
   markdownContent: string
 }
 

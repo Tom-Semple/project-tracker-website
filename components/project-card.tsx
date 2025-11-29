@@ -48,7 +48,6 @@ export function ProjectCard({
     </Link>
   )
 }
-<Image src="https://tomsemple.uk/project-images/IMG_2611.jpeg" alt="Test" width={100} height={100} />
 /*
   STYLING EXPLAINED:
   
